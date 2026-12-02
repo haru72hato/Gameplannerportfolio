@@ -1,0 +1,45 @@
+
+body {
+    margin: 0;
+    background: #10131a;
+    color: white;
+    font-family: sans-serif;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    border-bottom: 1px solid #333;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+a {
+    color: white;
+    text-decoration: none;
+}
+
+.hero {
+    min-height: 500px;
+    padding: 100px 10%;
+    background: linear-gradient(135deg, #202d40, #10131a);
+}
+
+.hero h1 {
+    font-size: clamp(40px, 7vw, 72px);
+    line-height: 1.5;
+}
+
+section:not(.hero) {
+    padding: 80px 10%;
+    border-bottom: 1px solid #333;
+}
+
+h2 {
+    color: #a5ef65;
+}

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TheDigestUnchi - 食べて、進んで、出す。体内を冒険する2Dアクションゲームの作品紹介。">
+    <title>TheDigestUnchi | Game Planner Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* =========================================
+           TheDigestUnchi
+           Presentation-inspired portfolio design
+           Palette: ivory / cocoa brown / orange
+        ========================================= */
+        :root {
+            --tdu-bg: #f7f3ec;
+            --tdu-paper: #fffdf9;
+            --tdu-cream: #f1e9dc;
+            --tdu-brown: #5b3d32;
+            --tdu-brown-dark: #38251f;
+            --tdu-orange: #ed861f;
+            --tdu-orange-dark: #c96a13;
+            --tdu-text: #382d28;
+            --tdu-muted: #85766d;
+            --tdu-line: #e5d9ca;
+            --tdu-shadow: 0 16px 40px rgba(72, 45, 31, .09);
+        }
+
+        .tdu-page {
+            margin: 0;
+            color: var(--tdu-text);
+            background: var(--tdu-bg);
+            font-family: "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+            line-height: 1.85;
+        }
+        .tdu-page *, .tdu-page *::before, .tdu-page *::after { box-sizing: border-box; }
+        .tdu-page a { color: inherit; }
+
+        .tdu-header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            padding: 15px max(5vw, 24px);
+            background: rgba(255, 253, 249, .94);
+            border-bottom: 1px solid var(--tdu-line);
+            backdrop-filter: blur(12px);
+        }
+        .tdu-logo {
+            color: var(--tdu-brown);
+            font-size: 17px;
+            font-weight: 900;
+            letter-spacing: .06em;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .tdu-nav { display: flex; flex-wrap: wrap; gap: 25px; }
+        .tdu-nav a {
+            color: var(--tdu-muted);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .13em;
+            text-decoration: none;
+            transition: color .2s ease;
+        }
+        .tdu-nav a:hover { color: var(--tdu-orange-dark); }
+
+        .tdu-hero {
+            position: relative;
+            overflow: hidden;
+            padding: 62px 6vw 76px;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(237,134,31,.16), transparent 55%),
+                linear-gradient(145deg, #fffaf1 0%, #f0e2d0 100%);
+            border-bottom: 1px solid var(--tdu-line);
+            text-align: center;
+        }
+        .tdu-hero::before, .tdu-hero::after {
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            content: "";
+            border: 1px solid rgba(91,61,50,.08);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .tdu-hero::before { top: -170px; left: -100px; }
+        .tdu-hero::after { right: -130px; bottom: -190px; width: 380px; height: 380px; }
+        .tdu-hero-inner { position: relative; z-index: 1; max-width: 1120px; margin: auto; }
+        .tdu-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 17px;
+            color: var(--tdu-orange-dark);
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: .2em;
+        }
+        .tdu-kicker::before, .tdu-kicker::after { width: 24px; height: 1px; background: currentColor; content: ""; }
+        .tdu-hero h1 {
+            margin: 0;
+            color: var(--tdu-brown-dark);
+            font-size: clamp(34px, 5vw, 58px);
+            font-weight: 1000;
+            line-height: 1.2;
+            letter-spacing: .015em;
+            /* タイトル名の大文字・小文字を入力どおりに表示する */
+            text-transform: none;
+            font-variant: normal;
+            font-variant-caps: normal;
+            font-feature-settings: normal;
+        }
+        .tdu-hero-subtitle {
+            margin: 14px 0 30px;
+            color: var(--tdu-brown);
+            font-size: clamp(15px, 2vw, 19px);
+            font-weight: 800;
+            letter-spacing: .08em;
+        }
+        .tdu-cover-frame {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 10px;
+            overflow: hidden;
+            background: var(--tdu-paper);
+            border: 1px solid rgba(91,61,50,.15);
+            border-radius: 18px;
+            box-shadow: 0 24px 60px rgba(56,37,31,.22);
+        }
+        .tdu-cover-frame img { display: block; width: 100%; height: auto; border-radius: 10px; }
+        .tdu-hero-lead {
+            max-width: 700px;
+            margin: 27px auto 0;
+            color: #66544a;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .tdu-hero-tags { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
+        .tdu-hero-tags span {
+            padding: 6px 14px;
+            color: var(--tdu-brown);
+            background: rgba(255,253,249,.8);
+            border: 1px solid #dfcdb8;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .tdu-section { max-width: 1120px; margin: 0 auto; padding: 88px 28px; }
+        .tdu-section-head { margin-bottom: 36px; }
+        .tdu-section-label {
+            color: var(--tdu-orange-dark);
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: .2em;
+        }
+        .tdu-section-head h2 {
+            margin: 6px 0 5px;
+            color: var(--tdu-brown-dark);
+            font-size: clamp(25px, 3vw, 34px);
+            font-weight: 950;
+            line-height: 1.35;
+        }
+        .tdu-section-head p { margin: 0; color: var(--tdu-muted); font-size: 13px; }
+
+        .tdu-overview-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 42px; align-items: start; }
+        .tdu-overview-copy h3 { margin: 0 0 14px; color: var(--tdu-brown); font-size: 22px; }
+        .tdu-overview-copy p { margin: 0 0 13px; color: #6e5d53; font-size: 14px; }
+        .tdu-info-card {
+            padding: 25px 27px;
+            background: var(--tdu-paper);
+            border: 1px solid var(--tdu-line);
+            border-radius: 14px;
+            box-shadow: var(--tdu-shadow);
+        }
+        .tdu-info-row { display: grid; grid-template-columns: 105px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--tdu-line); font-size: 13px; }
+        .tdu-info-row:first-child { padding-top: 0; }
+        .tdu-info-row:last-child { padding-bottom: 0; border-bottom: 0; }
+        .tdu-info-row strong { color: var(--tdu-orange-dark); }
+
+        .tdu-stage-section { max-width: none; background: #fffaf3; border-top: 1px solid var(--tdu-line); border-bottom: 1px solid var(--tdu-line); }
+        .tdu-stage-inner { max-width: 1120px; margin: auto; padding: 88px 28px; }
+        .tdu-stage-flow { display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); gap: 9px; align-items: stretch; }
+        .tdu-stage-item {
+            position: relative;
+            display: flex;
+            min-height: 105px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 7px;
+            background: #f3ece2;
+            border: 1px solid #e8dccd;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .tdu-stage-item:not(:last-child)::after {
+            position: absolute;
+            top: 50%;
+            right: -10px;
+            z-index: 2;
+            color: var(--tdu-orange);
+            content: "›";
+            font-size: 20px;
+            font-weight: 900;
+            transform: translate(50%,-50%);
+        }
+        .tdu-stage-item:last-child { color: white; background: var(--tdu-orange); border-color: var(--tdu-orange); }
+        .tdu-stage-num { color: var(--tdu-orange-dark); font-size: 9px; font-weight: 900; letter-spacing: .12em; }
+        .tdu-stage-item:last-child .tdu-stage-num { color: #fff2dc; }
+        .tdu-stage-name { font-size: 14px; font-weight: 900; }
+        .tdu-boss-note {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-top: 22px;
+            padding: 20px 24px;
+            color: white;
+            background: var(--tdu-brown);
+            border-radius: 12px;
+        }
+        .tdu-boss-mark { display: grid; width: 48px; height: 48px; flex: 0 0 48px; place-items: center; color: var(--tdu-brown); background: #f4b34e; border-radius: 50%; font-size: 22px; }
+        .tdu-boss-note strong { display: block; color: #ffc66e; font-size: 12px; letter-spacing: .12em; }
+        .tdu-boss-note p { margin: 2px 0 0; color: #fff7ee; font-size: 13px; }
+
+        .tdu-system-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+        .tdu-system-card {
+            padding: 27px 22px;
+            background: var(--tdu-paper);
+            border: 1px solid var(--tdu-line);
+            border-radius: 13px;
+            text-align: center;
+            box-shadow: 0 9px 25px rgba(72,45,31,.05);
+        }
+        .tdu-system-icon { display: grid; width: 58px; height: 58px; margin: 0 auto 13px; place-items: center; background: #f5eee5; border-radius: 16px; font-size: 30px; }
+        .tdu-system-card h3 { margin: 0 0 5px; color: var(--tdu-brown); font-size: 18px; }
+        .tdu-system-card p { margin: 0; color: var(--tdu-muted); font-size: 12px; }
+        .tdu-system-callout {
+            margin-top: 18px;
+            padding: 22px 25px;
+            color: white;
+            background: var(--tdu-brown);
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            text-align: center;
+        }
+        .tdu-system-callout strong { color: #ffc06a; }
+
+        .tdu-results-wrap { display: grid; grid-template-columns: 1fr 170px; gap: 28px; align-items: center; }
+        .tdu-results-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; }
+        .tdu-result {
+            padding: 11px 13px;
+            background: var(--tdu-paper);
+            border: 1px solid var(--tdu-line);
+            border-radius: 8px;
+            color: #5d493e;
+            font-size: 12px;
+            font-weight: 800;
+        }
+        .tdu-result span { display: inline-block; width: 25px; color: var(--tdu-orange-dark); font-size: 10px; }
+        .tdu-result-mascot { color: var(--tdu-brown); font-size: 105px; text-align: center; filter: drop-shadow(0 8px 2px rgba(91,61,50,.12)); }
+        .tdu-results-caption { margin: 18px 0 0; color: var(--tdu-muted); font-size: 12px; }
+
+        .tdu-play-section { background: #fffaf3; border-top: 1px solid var(--tdu-line); border-bottom: 1px solid var(--tdu-line); }
+        .tdu-play-inner { max-width: 1120px; margin: auto; padding: 88px 28px; }
+        .tdu-play-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 32px; align-items: center; }
+        .tdu-play-list { display: grid; gap: 13px; }
+        .tdu-play-item { display: grid; grid-template-columns: 46px 1fr; gap: 14px; align-items: center; padding: 17px; background: var(--tdu-paper); border: 1px solid var(--tdu-line); border-radius: 11px; }
+        .tdu-play-icon { display: grid; width: 42px; height: 42px; place-items: center; background: #f5eee5; border-radius: 50%; font-size: 20px; }
+        .tdu-play-item h3 { margin: 0; color: var(--tdu-brown); font-size: 15px; }
+        .tdu-play-item p { margin: 2px 0 0; color: var(--tdu-muted); font-size: 11px; line-height: 1.7; }
+        .tdu-game-shot { margin: 0; padding: 8px; background: var(--tdu-paper); border: 1px solid var(--tdu-line); border-radius: 13px; box-shadow: var(--tdu-shadow); }
+        .tdu-game-shot img { display: block; width: 100%; height: auto; border-radius: 8px; }
+        .tdu-game-shot figcaption { padding: 9px 5px 2px; color: var(--tdu-muted); font-size: 10px; text-align: center; }
+
+        .tdu-summary {
+            padding: 65px 24px;
+            color: white;
+            background: var(--tdu-brown);
+            text-align: center;
+        }
+        .tdu-summary .tdu-section-label { color: #ffc06a; }
+        .tdu-summary h2 { margin: 8px 0 14px; color: white; font-size: clamp(24px,3vw,34px); }
+        .tdu-summary p { max-width: 750px; margin: auto; color: #f2e4d9; font-size: 13px; }
+        .tdu-summary-points { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-top: 23px; }
+        .tdu-summary-points span { padding: 7px 13px; color: #fff2df; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; font-size: 11px; font-weight: 800; }
+        .tdu-footer { padding: 30px 20px; background: #2e201c; color: white; text-align: center; }
+        .tdu-footer a {
+            display: inline-block;
+            padding: 11px 26px;
+            color: #ffe2b3;
+            border: 1.5px solid #ffc06a;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: .08em;
+            text-decoration: none;
+            transition: background .2s ease, color .2s ease;
+        }
+        .tdu-footer a:hover { color: var(--tdu-brown-dark); background: #ffc06a; }
+        .tdu-footer p { margin: 12px 0 0; color: #a99487; font-size: 10px; letter-spacing: .12em; }
+
+        @media (max-width: 850px) {
+            .tdu-stage-flow { grid-template-columns: repeat(4,1fr); gap: 10px; }
+            .tdu-stage-item:not(:last-child)::after { display: none; }
+            .tdu-results-wrap { grid-template-columns: 1fr 110px; }
+            .tdu-result-mascot { font-size: 75px; }
+        }
+        @media (max-width: 650px) {
+            .tdu-header { position: relative; flex-direction: column; gap: 10px; padding: 14px 5%; }
+            .tdu-nav { justify-content: center; gap: 12px 17px; }
+            .tdu-nav a { font-size: 10px; }
+            .tdu-hero { padding: 45px 5% 55px; }
+            .tdu-cover-frame { padding: 6px; border-radius: 12px; }
+            .tdu-section, .tdu-stage-inner, .tdu-play-inner { padding: 64px 6%; }
+            .tdu-overview-grid, .tdu-play-grid { grid-template-columns: 1fr; gap: 24px; }
+            .tdu-stage-flow { grid-template-columns: repeat(2,1fr); }
+            .tdu-stage-item:last-child { grid-column: 1 / -1; }
+            .tdu-system-grid { grid-template-columns: 1fr; }
+            .tdu-system-card { display: grid; grid-template-columns: 55px 1fr; gap: 0 14px; text-align: left; align-items: center; padding: 17px; }
+            .tdu-system-icon { grid-row: span 2; width: 50px; height: 50px; margin: 0; font-size: 25px; }
+            .tdu-system-card h3 { align-self: end; }
+            .tdu-system-card p { align-self: start; }
+            .tdu-results-wrap { grid-template-columns: 1fr; }
+            .tdu-results-grid { grid-template-columns: repeat(2,1fr); }
+            .tdu-result-mascot { display: none; }
+            .tdu-info-row { grid-template-columns: 85px 1fr; }
+        }
+    </style>
+</head>
+<body class="tdu-page">
+    <header class="tdu-header">
+        <a class="tdu-logo" href="index.html">GAME PLANNER PORTFOLIO</a>
+        <nav class="tdu-nav" aria-label="ページ内ナビゲーション">
+            <a href="#about">OVERVIEW</a>
+            <a href="#stage">STAGE</a>
+            <a href="#system">SYSTEM</a>
+            <a href="#results">RESULTS</a>
+            <a href="#play">HOW TO PLAY</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="tdu-hero">
+            <div class="tdu-hero-inner">
+                <div class="tdu-kicker">2D ACTION GAME</div>
+                <h1>TheDigestUnchi</h1>
+                <p class="tdu-hero-subtitle">食べて、進んで、出す。</p>
+                <div class="tdu-cover-frame">
+                    <img src="images/TDU_title.png" alt="TheDigestUnchi のタイトルビジュアル">
+                </div>
+                <p class="tdu-hero-lead">食べ物のかけらとなって体内を冒険。道中で選んだ食材と栄養バランスによって、ゴールで生まれる結果が変化する2Dアクションゲーム。</p>
+                <div class="tdu-hero-tags"><span>BODY ADVENTURE</span><span>NUTRITION SYSTEM</span><span>15 RESULTS</span></div>
+            </div>
+        </section>
+
+        <section class="tdu-section" id="about">
+            <div class="tdu-section-head">
+                <div class="tdu-section-label">01 / GAME OVERVIEW</div>
+                <h2>体内を舞台にした、ちょっとかわいい大冒険</h2>
+                <p>ゲームのコンセプトと基本情報</p>
+            </div>
+            <div class="tdu-overview-grid">
+                <div class="tdu-overview-copy">
+                    <h3>人間の体の中を駆け抜けよう。</h3>
+                    <p>プレイヤーは食べ物のかけらとなり、口から体内へ入り込む。食道・胃・腸など、消化管を舞台にした全7エリアを進み、最終地点を目指す。</p>
+                    <p>道中では敵や罠を避けながら食材を集める。何を食べるかによって栄養バランスが変化し、ゴールで生まれる「うんち」の種類も変わる。</p>
+                    <p>体内というユニークな世界観と、食材の選択によって結果が変化する仕組みを組み合わせ、繰り返し遊べるゲーム体験を目指した作品。</p>
+                </div>
+                <div class="tdu-info-card">
+                    <div class="tdu-info-row"><strong>タイトル</strong><span>TheDigestUnchi</span></div>
+                    <div class="tdu-info-row"><strong>ジャンル</strong><span>2Dアクションゲーム</span></div>
+                    <div class="tdu-info-row"><strong>コンセプト</strong><span>食べて、進んで、出す。</span></div>
+                    <div class="tdu-info-row"><strong>プレイヤー</strong><span>食べ物のかけら</span></div>
+                    <div class="tdu-info-row"><strong>ステージ</strong><span>全7エリア</span></div>
+                    <div class="tdu-info-row"><strong>コレクション</strong><span>全15種類の結果図鑑</span></div>
+                    <div class="tdu-info-row"><strong>難易度</strong><span>やさしい・シンプルな操作</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tdu-stage-section" id="stage">
+            <div class="tdu-stage-inner">
+                <div class="tdu-section-head">
+                    <div class="tdu-section-label">02 / STORY & STAGE</div>
+                    <h2>口から肛門まで、7つのエリアを攻略</h2>
+                    <p>消化管を順番に進んでいくステージ構成</p>
+                </div>
+                <div class="tdu-stage-flow">
+                    <div class="tdu-stage-item"><span class="tdu-stage-num">STAGE 01</span><span class="tdu-stage-name">口</span></div>
+                    <div class="tdu-stage-item"><span class="tdu-stage-num">STAGE 02</span><span class="tdu-stage-name">食道</span></div>
+                    <div class="tdu-stage-item"><span class="tdu-stage-num">STAGE 03</span><span class="tdu-stage-name">胃</span></div>
+                    <div class="tdu-stage-item"><span class="tdu-stage-num">STAGE 04</span><span class="tdu-stage-name">十二指腸</span></div>
+                    <div class="tdu-stage-item"><span class="tdu-stage-num">STAGE 05</span><span class="tdu-stage-name">小腸</span></div>
+                    <div class="tdu-stage-item"><span class="tdu-stage-num">STAGE 06</span><span class="tdu-stage-name">大腸</span></div>
+                    <div class="tdu-stage-item"><span class="tdu-stage-num">STAGE 07</span><span class="tdu-stage-name">肛門</span></div>
+                </div>
+                <div class="tdu-boss-note">
+                    <div class="tdu-boss-mark">!</div>
+                    <div><strong>BOSS ENCOUNTER</strong><p>ステージの途中には、消化管に立ちはだかるボス「十二指腸」が待ち受ける。</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tdu-section" id="system">
+            <div class="tdu-section-head">
+                <div class="tdu-section-label">03 / CORE SYSTEM</div>
+                <h2>栄養バランスが、結果を決める。</h2>
+                <p>食材を集めることで変化する3つの栄養パラメータ</p>
+            </div>
+            <div class="tdu-system-grid">
+                <article class="tdu-system-card"><div class="tdu-system-icon">💧</div><h3>水分</h3><p>食材によって増減する栄養パラメータ</p></article>
+                <article class="tdu-system-card"><div class="tdu-system-icon">🌿</div><h3>食物繊維</h3><p>摂取した食材の組み合わせが結果に影響</p></article>
+                <article class="tdu-system-card"><div class="tdu-system-icon">🍗</div><h3>タンパク質</h3><p>ほかのパラメータと合わせて結果を判定</p></article>
+            </div>
+            <div class="tdu-system-callout">3つの栄養ゲージに加え、<strong>食べた種類数・とうがらしの数</strong>によって、<br>全15種類のどの結果になるかがリアルタイムに決まる。</div>
+        </section>
+
+        <section class="tdu-section" id="results">
+            <div class="tdu-section-head">
+                <div class="tdu-section-label">04 / COLLECTION</div>
+                <h2>全15種類のうんち図鑑</h2>
+                <p>食材の選び方によって変化する、個性豊かなコレクション</p>
+            </div>
+            <div class="tdu-results-wrap">
+                <div class="tdu-results-grid">
+                    <div class="tdu-result"><span>01</span>理想のうんち</div>
+                    <div class="tdu-result"><span>02</span>きんいろうんち</div>
+                    <div class="tdu-result"><span>03</span>カラフルうんち</div>
+                    <div class="tdu-result"><span>04</span>ひりひりうんち</div>
+                    <div class="tdu-result"><span>05</span>ながーいうんち</div>
+                    <div class="tdu-result"><span>06</span>もこもこうんち</div>
+                    <div class="tdu-result"><span>07</span>まっくろうんち</div>
+                    <div class="tdu-result"><span>08</span>こんがりうんち</div>
+                    <div class="tdu-result"><span>09</span>ぬるぬるうんち</div>
+                    <div class="tdu-result"><span>10</span>くさーいうんち</div>
+                    <div class="tdu-result"><span>11</span>ゴーストうんち</div>
+                    <div class="tdu-result"><span>12</span>コロコロうんち</div>
+                    <div class="tdu-result"><span>13</span>びちゃびちゃうんち</div>
+                    <div class="tdu-result"><span>14</span>みずうんち</div>
+                    <div class="tdu-result"><span>15</span>ちびうんち</div>
+                </div>
+                <div class="tdu-result-mascot" aria-hidden="true">💩</div>
+            </div>
+            <p class="tdu-results-caption">プレイごとに異なる結果を図鑑へ記録。食材の組み合わせを試しながら、全種類のコンプリートを目指す。</p>
+        </section>
+
+        <section class="tdu-play-section" id="play">
+            <div class="tdu-play-inner">
+                <div class="tdu-section-head">
+                    <div class="tdu-section-label">05 / HOW TO PLAY</div>
+                    <h2>アクション × 食材収集 × コレクション</h2>
+                    <p>3つのゲーム要素を組み合わせたプレイ体験</p>
+                </div>
+                <div class="tdu-play-grid">
+                    <div class="tdu-play-list">
+                        <article class="tdu-play-item"><div class="tdu-play-icon">🏃</div><div><h3>ステージ攻略</h3><p>敵や罠を避けながら進む2Dアクション。ボス「十二指腸」との戦闘も発生する。</p></div></article>
+                        <article class="tdu-play-item"><div class="tdu-play-icon">🌿</div><div><h3>食材集め</h3><p>拾うか拾わないかはプレイヤー次第。狙った結果に応じて食材を選ぶ戦略性。</p></div></article>
+                        <article class="tdu-play-item"><div class="tdu-play-icon">📖</div><div><h3>コレクション</h3><p>出した結果は図鑑に記録。全15種類の制覇を目指して繰り返し遊べる。</p></div></article>
+                    </div>
+                    <figure class="tdu-game-shot">
+                        <img src="images/TDU_gameplay.png" alt="TheDigestUnchi のゲームタイトル画面">
+                        <figcaption>GAME SCREEN / 発表スライド掲載のゲーム画面</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="tdu-summary">
+            <div class="tdu-section-label">GAME CONCEPT</div>
+            <h2>体内という独自の世界観 × 栄養バランスによる分岐 × 15種類のコレクション</h2>
+            <p>この3つを軸に、遊ぶたびに結果が変わる2Dアクションゲーム。</p>
+            <div class="tdu-summary-points"><span>BODY ADVENTURE</span><span>NUTRITION BRANCHING</span><span>15 TYPES COLLECTION</span></div>
+        </section>
+    </main>
+
+    <footer class="tdu-footer">
+        <a href="index.html">← BACK TO PORTFOLIO</a>
+        <p>GAME PLANNER PORTFOLIO</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

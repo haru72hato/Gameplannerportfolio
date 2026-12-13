@@ -1,45 +1,114 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Game Planner Portfolio</title>
+    <meta name="description" content="ゲームプランナーのポートフォリオサイト">
+    <title>GAME PLANNER PORTFOLIO</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* ホームへ戻るリンク（ロゴ・HOME）を見やすく */
+        .home-page .header .logo {
+            font-family: 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: #ffffff;
+            text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+        }
+        .home-page nav a {
+            font-family: 'Noto Sans JP', 'Yu Gothic', Meiryo, sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: #ffffff;
+            text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+        }
+    </style>
 </head>
-<body>
-    <header>
-        <h2>PORTFOLIO.</h2>
-        <nav>
-            <a href="#about">ABOUT</a>
-            <a href="#project">PROJECT</a>
-            <a href="#planning">PLANNING</a>
-        </nav>
-    </header>
 
-    <main>
-        <section class="hero">
-            <p>GAME PLANNER PORTFOLIO</p>
-            <h1>遊びを考え、<br>体験を設計する。</h1>
-            <p>Game Planner / Portfolio</p>
-        </section>
+<body class="home-page">
 
-        <section id="about">
-            <h2>ABOUT</h2>
-            <p>ゲームプランナー志望。チーム制作での企画・設計・改善に取り組んでいます。</p>
-        </section>
+<header class="header">
+    <a href="index.html" class="logo">GAME PLANNER PORTFOLIO</a>
 
-        <section id="project">
-            <h2>PROJECT</h2>
-            <p>Unreal Engine 5 チーム制作アクションゲーム</p>
-        </section>
+    <nav>
+        <a href="index.html">HOME</a>
+        <a href="#works">WORKS</a>
+        <a href="#about">ABOUT</a>
+    </nav>
+</header>
 
-        <section id="planning">
-            <h2>PLANNING</h2>
-            <p>企画書・仕様書・レベルデザイン資料を掲載予定。</p>
-        </section>
-    </main>
+<main>
 
-    <script src="script.js"></script>
+    <section class="home-hero">
+        <div class="home-hero-content">
+            <p class="hero-subtitle">GAME PLANNER PORTFOLIO</p>
+
+            <h1>GAME CREATION</h1>
+
+            <p>
+                ゲームの世界観を考え、遊びを設計する。<br>
+                ゲームプランナーとしての制作実績を紹介します。
+            </p>
+
+            <a href="#works" class="home-button">VIEW WORKS</a>
+        </div>
+    </section>
+
+    <section class="home-section" id="works">
+        <p class="section-label">MY PROJECTS</p>
+        <h2>WORKS</h2>
+
+        <div class="home-work-grid">
+
+            <a href="TDU.html" class="home-work-card">
+                <div class="home-work-image unity-image">
+                    <span>TheDigestUnchi</span>
+                </div>
+
+                <div class="home-work-info">
+                    <h3>TheDigestUnchi</h3>
+                    <p>2D ACTION GAME</p>
+                    <p>Unity Project</p>
+                    <span class="work-link">VIEW PROJECT →</span>
+                </div>
+            </a>
+
+            <a href="Untitle.html" class="home-work-card">
+                <div class="home-work-image untitle-image">
+                    <span>UNTITLE</span>
+                </div>
+
+                <div class="home-work-info">
+                    <h3>Untitle</h3>
+                    <p>3D ACTION GAME</p>
+                    <p>UE5で制作した海底神殿を舞台とする3Dアクションゲーム</p>
+                    <span class="work-link">VIEW PROJECT →</span>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <section class="home-about" id="about">
+        <p class="section-label">ABOUT ME</p>
+        <h2>PLANNER</h2>
+
+        <p>
+            ゲームの企画立案から仕様書作成、レベルデザイン、
+            チーム内での進行管理、テストプレイまで、
+            ゲーム制作におけるプランニング業務に取り組んでいます。
+        </p>
+    </section>
+
+</main>
+
+<footer class="home-footer">
+    <p>GAME PLANNER PORTFOLIO</p>
+    <small>© 2026 GAME PLANNER PORTFOLIO</small>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>

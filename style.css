@@ -1,45 +1,1439 @@
 
-body {
+/* =========================================
+   GAME PLANNER PORTFOLIO
+   共通設定
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap');
+
+:root {
+    --navy: #071629;
+    --deep: #04101e;
+    --blue: #17617e;
+    --teal: #49b8c5;
+    --gold: #d9c18b;
+    --white: #f4f7fa;
+    --muted: #bdcbd5;
+    --stone: #17384b;
+}
+
+* {
     margin: 0;
-    background: #10131a;
-    color: white;
-    font-family: sans-serif;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 8%;
-    border-bottom: 1px solid #333;
+html {
+    scroll-behavior: smooth;
 }
 
-nav {
-    display: flex;
-    gap: 25px;
+body {
+    font-family: 'Noto Sans JP', sans-serif;
+    line-height: 1.8;
+    overflow-x: hidden;
 }
 
 a {
-    color: white;
     text-decoration: none;
 }
 
-.hero {
-    min-height: 500px;
-    padding: 100px 10%;
-    background: linear-gradient(135deg, #202d40, #10131a);
+img {
+    max-width: 100%;
+    height: auto;
 }
 
-.hero h1 {
-    font-size: clamp(40px, 7vw, 72px);
-    line-height: 1.5;
+h1,
+h2,
+h3,
+.logo {
+    font-family: 'Cinzel', serif;
 }
 
-section:not(.hero) {
-    padding: 80px 10%;
-    border-bottom: 1px solid #333;
+
+/* =========================================
+   HOME PAGE
+   星空・月・グラデーション
+========================================= */
+
+.home-page {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    color: #f5f3ff;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 15%,
+            rgba(94, 109, 190, 0.35),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 85% 65%,
+            rgba(79, 65, 160, 0.28),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 10% 80%,
+            rgba(34, 83, 145, 0.3),
+            transparent 45%
+        ),
+        linear-gradient(
+            155deg,
+            #05091c 0%,
+            #101b3b 30%,
+            #20234f 65%,
+            #080d23 100%
+        );
+
+    background-attachment: fixed;
 }
 
-h2 {
-    color: #a5ef65;
+/* 星空レイヤー */
+.home-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background-image:
+        /* 1等星 */
+        radial-gradient(circle 3px at 12% 18%, #ffffff 98%, transparent 100%),
+        radial-gradient(circle 3px at 78% 22%, #ffffff 98%, transparent 100%),
+        radial-gradient(circle 3px at 35% 58%, #ffffff 98%, transparent 100%),
+        radial-gradient(circle 3px at 88% 76%, #ffffff 98%, transparent 100%),
+        radial-gradient(circle 2.5px at 55% 88%, #ffffff 98%, transparent 100%),
+
+        /* 2等星 */
+        radial-gradient(circle 1.8px at 20% 35%, #dce8ff 98%, transparent 100%),
+        radial-gradient(circle 1.8px at 65% 12%, #dce8ff 98%, transparent 100%),
+        radial-gradient(circle 1.8px at 92% 42%, #dce8ff 98%, transparent 100%),
+        radial-gradient(circle 1.8px at 43% 78%, #dce8ff 98%, transparent 100%),
+        radial-gradient(circle 1.8px at 8% 65%, #dce8ff 98%, transparent 100%);
+
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+
+    filter:
+        drop-shadow(0 0 5px #ffffff)
+        drop-shadow(0 0 12px #9bbcff)
+        drop-shadow(0 0 22px #789aff);
+
+    animation: star-twinkle 4s ease-in-out infinite alternate;
+}
+
+/* 3等星 */
+.home-page::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(circle 1px at 15% 48%, #ffffff 98%, transparent 100%),
+        radial-gradient(circle 1px at 29% 12%, #ffffff 98%, transparent 100%),
+        radial-gradient(circle 1px at 48% 28%, #ffffff 98%, transparent 100%),
+        radial-gradient(circle 1px at 72% 52%, #ffffff 98%, transparent 100%),
+        radial-gradient(circle 1px at 83% 15%, #ffffff 98%, transparent 100%),
+        radial-gradient(circle 1px at 95% 88%, #ffffff 98%, transparent 100%),
+        radial-gradient(circle 1px at 58% 68%, #ffffff 98%, transparent 100%),
+        radial-gradient(circle 1px at 25% 90%, #ffffff 98%, transparent 100%),
+        radial-gradient(circle 1px at 40% 42%, #ffffff 98%, transparent 100%),
+        radial-gradient(circle 1px at 5% 30%, #ffffff 98%, transparent 100%),
+        radial-gradient(circle 1px at 60% 42%, #ffffff 98%, transparent 100%),
+        radial-gradient(circle 1px at 18% 82%, #ffffff 98%, transparent 100%),
+        radial-gradient(circle 1px at 75% 92%, #ffffff 98%, transparent 100%),
+        radial-gradient(circle 1px at 52% 8%, #ffffff 98%, transparent 100%);
+
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    opacity: 0.85;
+}
+
+/* ホームの各要素を星空より前に表示 */
+.home-page > * {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes star-twinkle {
+    from {
+        opacity: 0.65;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* ホームヘッダー */
+.home-page .header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 7%;
+
+    background: rgba(5, 10, 28, 0.78);
+    border-bottom: 1px solid rgba(180, 200, 255, 0.2);
+    backdrop-filter: blur(12px);
+}
+
+.home-page .logo {
+    color: #ffffff;
+    font-size: 16px;
+    letter-spacing: 0.12em;
+}
+
+.home-page nav {
+    display: flex;
+    gap: 30px;
+}
+
+.home-page nav a {
+    color: #dce6ff;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    transition: 0.3s;
+}
+
+.home-page nav a:hover {
+    color: #ffffff;
+    text-shadow: 0 0 12px #9bbcff;
+}
+
+/* ホームメインビジュアル */
+.home-page .home-hero {
+    position: relative;
+    min-height: 95vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 55%,
+            rgba(106, 121, 205, 0.2),
+            transparent 55%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(5, 9, 28, 0.05),
+            rgba(12, 19, 49, 0.25)
+        );
+}
+
+/* 月 */
+.home-page .home-hero::before {
+    content: "";
+    position: absolute;
+
+    width: 145px;
+    height: 145px;
+
+    top: 13%;
+    right: 18%;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 35%,
+            #ffffff,
+            #e4eaff 55%,
+            #b6c8ed 100%
+        );
+
+    box-shadow:
+        0 0 20px rgba(220, 230, 255, 0.7),
+        0 0 60px rgba(164, 187, 255, 0.4),
+        0 0 110px rgba(123, 151, 255, 0.2);
+
+    opacity: 0.9;
+}
+
+.home-page .home-hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 40px 20px;
+}
+
+.home-page .hero-subtitle {
+    color: #a9c4ff;
+    letter-spacing: 0.3em;
+    font-size: 14px;
+}
+
+.home-page .home-hero h1 {
+    margin: 20px 0;
+    color: #ffffff;
+    font-size: clamp(38px, 7vw, 78px);
+    letter-spacing: 0.15em;
+
+    text-shadow:
+        0 0 10px rgba(190, 210, 255, 0.7),
+        0 0 30px rgba(120, 150, 255, 0.5),
+        0 0 60px rgba(100, 120, 255, 0.3);
+}
+
+.home-page .home-hero p {
+    color: #d3def5;
+    line-height: 2.2;
+}
+
+/* VIEW WORKSボタン */
+.home-page .home-button {
+    display: inline-block;
+
+    margin-top: 30px;
+    padding: 13px 38px;
+
+    border: 1px solid #a9c4ff;
+    color: #ffffff;
+
+    letter-spacing: 0.15em;
+    transition: 0.3s;
+}
+
+.home-page .home-button:hover {
+    background: #a9c4ff;
+    color: #101b35;
+
+    box-shadow:
+        0 0 20px rgba(169, 196, 255, 0.5),
+        0 0 40px rgba(169, 196, 255, 0.2);
+}
+
+/* ホーム作品紹介 */
+.home-page .home-section {
+    padding: 100px 8%;
+
+    background: linear-gradient(
+        180deg,
+        rgba(9, 15, 38, 0.82),
+        rgba(17, 23, 58, 0.92)
+    );
+
+    border-top: 1px solid rgba(180, 200, 255, 0.12);
+}
+
+.home-page .section-label {
+    color: #a9c4ff;
+    letter-spacing: 0.25em;
+    font-size: 12px;
+}
+
+.home-page .home-section h2,
+.home-page .home-about h2 {
+    margin: 10px 0 40px;
+    color: #ffffff;
+    font-size: 34px;
+    letter-spacing: 0.15em;
+}
+
+/* 作品カード */
+.home-page .home-work-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 35px;
+}
+
+.home-page .home-work-card {
+    display: block;
+    overflow: hidden;
+
+    color: #ffffff;
+    background: rgba(25, 39, 69, 0.8);
+    border: 1px solid rgba(180, 200, 255, 0.25);
+
+    transition: 0.35s;
+}
+
+.home-page .home-work-card:hover {
+    transform: translateY(-8px);
+    border-color: #a9c4ff;
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.3),
+        0 0 25px rgba(130, 160, 255, 0.12);
+}
+
+.home-page .home-work-image {
+    min-height: 250px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #ffffff;
+    font-family: 'Cinzel', serif;
+    font-size: 25px;
+    letter-spacing: 0.2em;
+}
+
+.home-page .unity-image {
+    background: linear-gradient(
+        135deg,
+        #263b62,
+        #101b35
+    );
+}
+
+.home-page .untitle-image {
+    background: linear-gradient(
+        135deg,
+        #164d67,
+        #071b2d
+    );
+}
+
+.home-page .home-work-info {
+    padding: 28px;
+}
+
+.home-page .home-work-info h3 {
+    color: #ffffff;
+    font-size: 24px;
+}
+
+.home-page .home-work-info p {
+    margin-top: 8px;
+    color: #c3cee5;
+    font-size: 14px;
+}
+
+.home-page .work-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #a9c4ff;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+}
+
+/* ABOUT */
+.home-page .home-about {
+    padding: 100px 12%;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(80, 100, 170, 0.2),
+            transparent 70%
+        ),
+        #0b112b;
+}
+
+.home-page .home-about p {
+    max-width: 800px;
+    color: #d3def5;
+    line-height: 2.2;
+}
+
+/* フッター */
+.home-page .home-footer {
+    padding: 35px;
+    text-align: center;
+
+    color: #a9b8d5;
+    background: #080d1c;
+
+    border-top: 1px solid rgba(180, 200, 255, 0.2);
+}
+
+.home-page .home-footer small {
+    font-size: 11px;
+}
+
+
+/* =========================================
+   TDU PAGE
+   シンプル・白・グレー
+========================================= */
+
+.tdu-page {
+    min-height: 100vh;
+    background: #f3f3f1;
+    color: #292929;
+}
+
+/* ヘッダー */
+.tdu-page .header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 7%;
+
+    background: #ffffff;
+    border-bottom: 1px solid #dddddd;
+}
+
+.tdu-page .logo,
+.tdu-page nav a {
+    color: #333333;
+}
+
+.tdu-page nav {
+    display: flex;
+    gap: 30px;
+}
+
+.tdu-page nav a {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+}
+
+/* メインビジュアル */
+.tdu-page .hero {
+    min-height: 55vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background: #e5e5e2;
+    color: #292929;
+}
+
+.tdu-page .hero::before,
+.tdu-page .hero::after {
+    display: none;
+}
+
+.tdu-page .hero h1 {
+    color: #222222;
+    font-size: clamp(40px, 6vw, 65px);
+    text-shadow: none;
+}
+
+.tdu-page .hero p,
+.tdu-page .hero-subtitle {
+    color: #555555;
+}
+
+/* TDUの各セクション */
+.tdu-page .section {
+    padding: 75px 8%;
+    background: #f3f3f1;
+    color: #292929;
+}
+
+.tdu-page .section h2,
+.tdu-page .section h3 {
+    color: #292929;
+}
+
+.tdu-page .section p,
+.tdu-page .section li {
+    color: #555555;
+    line-height: 2;
+}
+
+.tdu-page .section-label {
+    color: #777777;
+}
+
+.tdu-page .world-inner {
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    box-shadow: none;
+}
+
+.tdu-page .world-inner h3 {
+    margin: 20px 0 10px;
+}
+
+.tdu-page .back {
+    color: #333333;
+}
+
+/* TDUフッター */
+.tdu-page footer {
+    padding: 30px;
+    text-align: center;
+    color: #555555;
+    background: #e5e5e2;
+}
+
+
+/* =========================================
+   UNTITLE PAGE
+   UNDERWATER ANCIENT TEMPLE
+========================================= */
+
+body:not(.home-page):not(.tdu-page) {
+    color: var(--white);
+
+    background:
+        radial-gradient(
+            ellipse at 50% 15%,
+            rgba(42, 125, 155, 0.25),
+            transparent 45%
+        ),
+        linear-gradient(
+            180deg,
+            #071c2c,
+            #061522 60%,
+            #020a13
+        );
+}
+
+/* 海中の光 */
+body:not(.home-page):not(.tdu-page)::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 20% 10%,
+            rgba(80, 190, 205, 0.12),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 80% 45%,
+            rgba(30, 125, 165, 0.12),
+            transparent 40%
+        );
+
+    animation: underwater-light 9s ease-in-out infinite alternate;
+}
+
+@keyframes underwater-light {
+    from {
+        opacity: 0.55;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* 海底神殿ヘッダー */
+body:not(.home-page):not(.tdu-page) .header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 7%;
+
+    background: rgba(3, 18, 30, 0.88);
+    border-bottom: 1px solid rgba(73, 184, 197, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+body:not(.home-page):not(.tdu-page) .logo {
+    color: #e7f5f5;
+    letter-spacing: 0.12em;
+}
+
+body:not(.home-page):not(.tdu-page) nav {
+    display: flex;
+    gap: 30px;
+}
+
+body:not(.home-page):not(.tdu-page) nav a {
+    color: #d0e5e8;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    transition: 0.3s;
+}
+
+body:not(.home-page):not(.tdu-page) nav a:hover {
+    color: var(--teal);
+}
+
+/* 海底神殿ヒーロー */
+body:not(.home-page):not(.tdu-page) .hero {
+    position: relative;
+    min-height: 90vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(2, 15, 26, 0.2),
+            rgba(2, 15, 26, 0.65)
+        ),
+        radial-gradient(
+            ellipse at 50% 40%,
+            rgba(38, 146, 168, 0.35),
+            transparent 60%
+        );
+}
+
+/* 神殿のアーチ */
+body:not(.home-page):not(.tdu-page) .hero::after {
+    content: "";
+    position: absolute;
+
+    width: min(65vw, 650px);
+    height: 500px;
+
+    bottom: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    border: 18px solid rgba(137, 169, 171, 0.35);
+    border-bottom: none;
+
+    border-radius: 50% 50% 0 0;
+
+    box-shadow:
+        0 0 20px rgba(73, 184, 197, 0.15),
+        inset 0 0 20px rgba(73, 184, 197, 0.1);
+
+    pointer-events: none;
+}
+
+/* 神殿の柱・階段 */
+body:not(.home-page):not(.tdu-page) .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent 8%,
+            rgba(116, 155, 160, 0.22) 8%,
+            rgba(116, 155, 160, 0.22) 11%,
+            transparent 11%
+        ),
+        linear-gradient(
+            90deg,
+            transparent 88%,
+            rgba(116, 155, 160, 0.22) 88%,
+            rgba(116, 155, 160, 0.22) 91%,
+            transparent 91%
+        ),
+        linear-gradient(
+            180deg,
+            transparent 70%,
+            rgba(87, 133, 142, 0.18) 70%,
+            transparent 72%
+        );
+
+    pointer-events: none;
+}
+
+body:not(.home-page):not(.tdu-page) .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 30px;
+}
+
+body:not(.home-page):not(.tdu-page) .hero h1 {
+    color: #f1ffff;
+    font-size: clamp(40px, 7vw, 78px);
+    letter-spacing: 0.18em;
+
+    text-shadow:
+        0 0 15px rgba(73, 184, 197, 0.6),
+        0 0 35px rgba(73, 184, 197, 0.3);
+}
+
+body:not(.home-page):not(.tdu-page) .hero-subtitle {
+    color: var(--gold);
+    letter-spacing: 0.3em;
+}
+
+body:not(.home-page):not(.tdu-page) .hero p {
+    color: #d2e7e9;
+}
+
+/* 各セクション */
+body:not(.home-page):not(.tdu-page) .section {
+    position: relative;
+    padding: 100px 8%;
+    color: var(--white);
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(7, 28, 44, 0.92),
+            rgba(3, 16, 28, 0.96)
+        );
+
+    border-top: 1px solid rgba(73, 184, 197, 0.12);
+}
+
+body:not(.home-page):not(.tdu-page) .section h2 {
+    position: relative;
+    margin: 10px 0 40px;
+
+    color: #eafafa;
+    font-size: 34px;
+    letter-spacing: 0.12em;
+}
+
+body:not(.home-page):not(.tdu-page) .section h2::before {
+    content: "✧";
+    display: block;
+    margin-bottom: 10px;
+
+    color: var(--gold);
+    font-size: 18px;
+}
+
+body:not(.home-page):not(.tdu-page) .section h3 {
+    margin: 25px 0 10px;
+    color: #a7dce0;
+}
+
+body:not(.home-page):not(.tdu-page) .section p,
+body:not(.home-page):not(.tdu-page) .section li {
+    color: #c5d8dc;
+    line-height: 2.1;
+}
+
+/* セクション内パネル */
+body:not(.home-page):not(.tdu-page) .world-inner {
+    padding: 35px;
+
+    background: rgba(13, 48, 65, 0.6);
+    border: 1px solid rgba(73, 184, 197, 0.25);
+
+    box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.2),
+        inset 0 0 25px rgba(73, 184, 197, 0.04);
+}
+
+/* 戻るリンク */
+body:not(.home-page):not(.tdu-page) .back {
+    display: inline-block;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    transition: 0.3s;
+}
+
+body:not(.home-page):not(.tdu-page) .back:hover {
+    color: #ffffff;
+    text-shadow: 0 0 10px var(--teal);
+}
+
+/* フッター */
+body:not(.home-page):not(.tdu-page) footer {
+    padding: 40px;
+    text-align: center;
+
+    color: #a8c4ca;
+    background: #020b13;
+
+    border-top: 1px solid rgba(73, 184, 197, 0.2);
+}
+
+
+/* =========================================
+   SCROLL REVEAL
+========================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   RESPONSIVE
+   スマートフォン対応
+========================================= */
+
+@media (max-width: 768px) {
+
+    .home-page .header,
+    .tdu-page .header,
+    body:not(.home-page):not(.tdu-page) .header {
+        padding: 15px 5%;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .home-page nav,
+    .tdu-page nav,
+    body:not(.home-page):not(.tdu-page) nav {
+        gap: 18px;
+    }
+
+    .home-page .home-hero {
+        min-height: 80vh;
+    }
+
+    .home-page .home-hero::before {
+        width: 85px;
+        height: 85px;
+        top: 10%;
+        right: 10%;
+    }
+
+    .home-page .home-work-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-page .home-section,
+    .home-page .home-about {
+        padding: 65px 6%;
+    }
+
+    .tdu-page .section,
+    body:not(.home-page):not(.tdu-page) .section {
+        padding: 65px 6%;
+    }
+
+    body:not(.home-page):not(.tdu-page) .hero {
+        min-height: 75vh;
+    }
+
+    body:not(.home-page):not(.tdu-page) .world-inner {
+        padding: 20px;
+    }
+}
+
+/* 動きを抑える設定 */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* =========================================
+   HOME PAGE : MILKY WAY
+   参考画像の天の川・星空デザイン
+========================================= */
+
+.home-page {
+    position: relative;
+    isolation: isolate;
+    color: #f5f3ff;
+
+    background-color: #07152e;
+
+    background-image:
+        /* 紫色の星雲 */
+        radial-gradient(
+            ellipse at 23% 43%,
+            rgba(137, 75, 166, 0.40),
+            transparent 35%
+        ),
+
+        /* ピンク色の星雲 */
+        radial-gradient(
+            ellipse at 32% 68%,
+            rgba(219, 102, 163, 0.35),
+            transparent 27%
+        ),
+
+        /* 青い星雲 */
+        radial-gradient(
+            ellipse at 40% 48%,
+            rgba(63, 112, 194, 0.38),
+            transparent 35%
+        ),
+
+        /* 天の川の中心 */
+        radial-gradient(
+            ellipse at 22% 55%,
+            rgba(220, 168, 215, 0.20),
+            transparent 24%
+        ),
+
+        /* 夜空全体 */
+        linear-gradient(
+            135deg,
+            #10152e 0%,
+            #102b50 45%,
+            #07152e 100%
+        );
+
+    background-attachment: fixed;
+}
+
+/* 星の配置 */
+.home-page::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background-image:
+        /* 1等星 */
+        radial-gradient(circle 2.5px at 12% 18%, #fff 98%, transparent),
+        radial-gradient(circle 2.5px at 76% 24%, #fff 98%, transparent),
+        radial-gradient(circle 2px at 42% 62%, #fff 98%, transparent),
+        radial-gradient(circle 2.5px at 89% 75%, #fff 98%, transparent),
+
+        /* 2等星 */
+        radial-gradient(circle 1.5px at 20% 35%, #e9eaff 98%, transparent),
+        radial-gradient(circle 1.5px at 65% 12%, #e9eaff 98%, transparent),
+        radial-gradient(circle 1.5px at 82% 43%, #e9eaff 98%, transparent),
+        radial-gradient(circle 1.5px at 35% 84%, #e9eaff 98%, transparent),
+        radial-gradient(circle 1.5px at 7% 68%, #e9eaff 98%, transparent),
+
+        /* 3等星 */
+        radial-gradient(circle 1px at 15% 48%, #fff 98%, transparent),
+        radial-gradient(circle 1px at 29% 12%, #fff 98%, transparent),
+        radial-gradient(circle 1px at 48% 28%, #fff 98%, transparent),
+        radial-gradient(circle 1px at 72% 52%, #fff 98%, transparent),
+        radial-gradient(circle 1px at 93% 18%, #fff 98%, transparent),
+        radial-gradient(circle 1px at 58% 68%, #fff 98%, transparent),
+        radial-gradient(circle 1px at 25% 90%, #fff 98%, transparent),
+        radial-gradient(circle 1px at 40% 42%, #fff 98%, transparent),
+        radial-gradient(circle 1px at 5% 30%, #fff 98%, transparent),
+        radial-gradient(circle 1px at 95% 88%, #fff 98%, transparent);
+
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+
+    filter:
+        drop-shadow(0 0 4px rgba(255,255,255,0.9))
+        drop-shadow(0 0 9px rgba(150,180,255,0.5));
+
+    animation: galaxy-stars 5s ease-in-out infinite alternate;
+}
+
+/* 天の川の光 */
+.home-page::after {
+    content: "";
+    position: fixed;
+    inset: -10%;
+    z-index: 0;
+    pointer-events: none;
+
+    background:
+        /* ピンクの星雲 */
+        radial-gradient(
+            ellipse at 25% 65%,
+            rgba(255, 120, 196, 0.20),
+            transparent 25%
+        ),
+
+        /* 紫の星雲 */
+        radial-gradient(
+            ellipse at 20% 40%,
+            rgba(177, 113, 225, 0.22),
+            transparent 32%
+        ),
+
+        /* 青白い天の川 */
+        linear-gradient(
+            115deg,
+            transparent 20%,
+            rgba(110, 143, 211, 0.10) 34%,
+            rgba(213, 166, 226, 0.15) 42%,
+            rgba(111, 152, 221, 0.12) 48%,
+            transparent 60%
+        );
+
+    filter: blur(18px);
+    opacity: 0.9;
+    animation: galaxy-glow 12s ease-in-out infinite alternate;
+}
+
+/* 星の明滅 */
+@keyframes galaxy-stars {
+    from {
+        opacity: 0.65;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* 星雲のゆるやかな変化 */
+@keyframes galaxy-glow {
+    from {
+        opacity: 0.65;
+        transform: scale(1);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.04);
+    }
+}
+
+/* ホームの各コンテンツを星空より前に */
+.home-page > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* メインビジュアル */
+.home-page .home-hero {
+    min-height: 95vh;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(5, 12, 31, 0.05),
+            rgba(5, 12, 31, 0.18)
+        );
+}
+
+/* 月の装飾は今回の宇宙デザインでは非表示 */
+.home-page .home-hero::before {
+    display: none;
+}
+
+/* タイトル */
+.home-page .home-hero h1 {
+    color: #ffffff;
+
+    text-shadow:
+        0 0 12px rgba(210, 195, 255, 0.8),
+        0 0 35px rgba(151, 135, 255, 0.6),
+        0 0 65px rgba(106, 145, 255, 0.4);
+}
+
+/* サブタイトル */
+.home-page .hero-subtitle {
+    color: #e1c6ff;
+    letter-spacing: 0.35em;
+}
+
+/* 作品紹介 */
+.home-page .home-section {
+    background: linear-gradient(
+        180deg,
+        rgba(7, 16, 39, 0.82),
+        rgba(9, 16, 38, 0.95)
+    );
+
+    border-top: 1px solid rgba(190, 170, 255, 0.15);
+}
+
+/* ABOUT */
+.home-page .home-about {
+    background: rgba(6, 13, 32, 0.92);
+}
+
+/* ボタン */
+.home-page .home-button {
+    border-color: #c9b4ff;
+    box-shadow: 0 0 15px rgba(157, 130, 255, 0.12);
+}
+
+.home-page .home-button:hover {
+    background: #c9b4ff;
+    color: #11152d;
+
+    box-shadow:
+        0 0 20px rgba(190, 160, 255, 0.6),
+        0 0 45px rgba(150, 120, 255, 0.3);
+}
+
+/* スマートフォン */
+@media (max-width: 768px) {
+    .home-page {
+        background-attachment: scroll;
+    }
+}
+
+/* =========================================
+   MILKY WAY : HIGH DETAIL
+   天の川の高精細化
+========================================= */
+
+/* 星雲の奥行きと細かな色彩 */
+.home-page {
+    background-image:
+        radial-gradient(
+            ellipse at 23% 48%,
+            rgba(160, 105, 205, 0.34),
+            transparent 24%
+        ),
+        radial-gradient(
+            ellipse at 29% 65%,
+            rgba(242, 125, 190, 0.28),
+            transparent 18%
+        ),
+        radial-gradient(
+            ellipse at 36% 42%,
+            rgba(83, 135, 220, 0.30),
+            transparent 28%
+        ),
+        radial-gradient(
+            ellipse at 18% 30%,
+            rgba(120, 120, 205, 0.20),
+            transparent 23%
+        ),
+        radial-gradient(
+            ellipse at 48% 57%,
+            rgba(102, 126, 195, 0.16),
+            transparent 30%
+        ),
+        radial-gradient(
+            ellipse at 24% 58%,
+            rgba(255, 205, 230, 0.12),
+            transparent 12%
+        ),
+        linear-gradient(
+            125deg,
+            #090f28,
+            #102b50 48%,
+            #09152f
+        );
+
+    background-attachment: fixed;
+    background-size: cover;
+}
+
+/* 星を増やして細かい粒子感を追加 */
+.home-page::before {
+    background-image:
+        /* 1等星 */
+        radial-gradient(circle 2.8px at 12% 18%, #fff 98%, transparent),
+        radial-gradient(circle 2.8px at 76% 24%, #fff 98%, transparent),
+        radial-gradient(circle 2.5px at 42% 62%, #fff 98%, transparent),
+        radial-gradient(circle 2.8px at 89% 75%, #fff 98%, transparent),
+
+        /* 2等星 */
+        radial-gradient(circle 1.6px at 20% 35%, #e9eaff 98%, transparent),
+        radial-gradient(circle 1.6px at 65% 12%, #e9eaff 98%, transparent),
+        radial-gradient(circle 1.6px at 82% 43%, #e9eaff 98%, transparent),
+        radial-gradient(circle 1.6px at 35% 84%, #e9eaff 98%, transparent),
+        radial-gradient(circle 1.6px at 7% 68%, #e9eaff 98%, transparent),
+
+        /* 3等星 */
+        radial-gradient(circle 1px at 15% 48%, #fff 98%, transparent),
+        radial-gradient(circle 1px at 29% 12%, #fff 98%, transparent),
+        radial-gradient(circle 1px at 48% 28%, #fff 98%, transparent),
+        radial-gradient(circle 1px at 72% 52%, #fff 98%, transparent),
+        radial-gradient(circle 1px at 93% 18%, #fff 98%, transparent),
+        radial-gradient(circle 1px at 58% 68%, #fff 98%, transparent),
+        radial-gradient(circle 1px at 25% 90%, #fff 98%, transparent),
+        radial-gradient(circle 1px at 40% 42%, #fff 98%, transparent),
+        radial-gradient(circle 1px at 5% 30%, #fff 98%, transparent),
+
+        /* 微細な星 */
+        radial-gradient(circle 0.7px at 8% 15%, #dceaff 98%, transparent),
+        radial-gradient(circle 0.7px at 18% 25%, #dceaff 98%, transparent),
+        radial-gradient(circle 0.7px at 27% 44%, #dceaff 98%, transparent),
+        radial-gradient(circle 0.7px at 32% 18%, #dceaff 98%, transparent),
+        radial-gradient(circle 0.7px at 39% 33%, #dceaff 98%, transparent),
+        radial-gradient(circle 0.7px at 47% 16%, #dceaff 98%, transparent),
+        radial-gradient(circle 0.7px at 53% 45%, #dceaff 98%, transparent),
+        radial-gradient(circle 0.7px at 62% 31%, #dceaff 98%, transparent),
+        radial-gradient(circle 0.7px at 70% 18%, #dceaff 98%, transparent),
+        radial-gradient(circle 0.7px at 85% 32%, #dceaff 98%, transparent),
+        radial-gradient(circle 0.7px at 91% 56%, #dceaff 98%, transparent),
+        radial-gradient(circle 0.7px at 14% 78%, #dceaff 98%, transparent),
+        radial-gradient(circle 0.7px at 44% 83%, #dceaff 98%, transparent),
+        radial-gradient(circle 0.7px at 68% 88%, #dceaff 98%, transparent),
+        radial-gradient(circle 0.7px at 96% 92%, #dceaff 98%, transparent);
+
+    filter:
+        drop-shadow(0 0 4px rgba(255,255,255,0.9))
+        drop-shadow(0 0 9px rgba(150,180,255,0.5));
+
+    opacity: 0.9;
+}
+
+/* 星雲の細かな発光 */
+.home-page::after {
+    background:
+        radial-gradient(
+            ellipse at 23% 53%,
+            rgba(255, 180, 230, 0.20),
+            transparent 12%
+        ),
+        radial-gradient(
+            ellipse at 30% 65%,
+            rgba(238, 125, 205, 0.18),
+            transparent 16%
+        ),
+        radial-gradient(
+            ellipse at 18% 38%,
+            rgba(151, 120, 230, 0.22),
+            transparent 20%
+        ),
+        radial-gradient(
+            ellipse at 39% 48%,
+            rgba(95, 155, 230, 0.18),
+            transparent 22%
+        ),
+        linear-gradient(
+            115deg,
+            transparent 20%,
+            rgba(170, 160, 235, 0.08) 38%,
+            rgba(238, 175, 224, 0.12) 43%,
+            rgba(100, 145, 220, 0.08) 49%,
+            transparent 62%
+        );
+
+    filter: blur(12px);
+    opacity: 1;
+}
+
+/* 星の明滅を少し穏やかに */
+.home-page::before {
+    animation: galaxy-stars 6s ease-in-out infinite alternate;
+}
+
+@media (max-width: 768px) {
+    .home-page {
+        background-attachment: scroll;
+    }
+}
+
+/* =========================================
+   REALISTIC NIGHT SKY
+   写真のような自然な天の川
+========================================= */
+
+.home-page {
+    background-color: #050d20;
+
+    background-image:
+        /* 天の川の淡い白い中心光 */
+        radial-gradient(
+            ellipse 28% 65% at 28% 55%,
+            rgba(224, 211, 232, 0.23) 0%,
+            rgba(190, 177, 218, 0.14) 25%,
+            transparent 75%
+        ),
+
+        /* ピンク・赤紫の星雲 */
+        radial-gradient(
+            ellipse 22% 48% at 23% 66%,
+            rgba(211, 113, 174, 0.30) 0%,
+            rgba(163, 91, 160, 0.17) 38%,
+            transparent 78%
+        ),
+
+        /* 青紫の星雲 */
+        radial-gradient(
+            ellipse 35% 60% at 33% 38%,
+            rgba(93, 113, 184, 0.30) 0%,
+            rgba(80, 91, 157, 0.17) 45%,
+            transparent 80%
+        ),
+
+        /* 天の川の青白い帯 */
+        linear-gradient(
+            115deg,
+            transparent 12%,
+            rgba(91, 132, 194, 0.04) 25%,
+            rgba(161, 157, 207, 0.13) 34%,
+            rgba(218, 180, 215, 0.18) 40%,
+            rgba(111, 145, 207, 0.12) 47%,
+            rgba(55, 94, 157, 0.05) 55%,
+            transparent 70%
+        ),
+
+        /* 空全体の色 */
+        linear-gradient(
+            145deg,
+            #050b1d 0%,
+            #0a1935 28%,
+            #14294a 48%,
+            #0c1c3a 72%,
+            #040a19 100%
+        );
+
+    background-attachment: fixed;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* 星雲の自然な広がり */
+.home-page::after {
+    background:
+        radial-gradient(
+            ellipse 35% 75% at 24% 55%,
+            rgba(180, 151, 208, 0.12),
+            transparent 75%
+        ),
+
+        radial-gradient(
+            ellipse 20% 45% at 22% 68%,
+            rgba(242, 143, 192, 0.13),
+            transparent 75%
+        ),
+
+        radial-gradient(
+            ellipse 30% 55% at 36% 42%,
+            rgba(113, 155, 218, 0.14),
+            transparent 75%
+        ),
+
+        linear-gradient(
+            120deg,
+            transparent 15%,
+            rgba(202, 188, 226, 0.06) 33%,
+            rgba(235, 207, 231, 0.10) 40%,
+            rgba(120, 158, 218, 0.07) 48%,
+            transparent 65%
+        );
+
+    filter: blur(35px);
+    opacity: 0.95;
+    animation: galaxy-glow 18s ease-in-out infinite alternate;
+}
+
+/* 星の見え方 */
+.home-page::before {
+    filter:
+        drop-shadow(0 0 3px rgba(255,255,255,0.95))
+        drop-shadow(0 0 8px rgba(173,195,255,0.55));
+
+    opacity: 0.9;
+}
+
+/* 天の川のゆるやかな変化 */
+@keyframes galaxy-glow {
+    0% {
+        opacity: 0.75;
+        transform: scale(1);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1.025);
+    }
+}
+
+/* モバイル対応 */
+@media (max-width: 768px) {
+    .home-page {
+        background-attachment: scroll;
+    }
 }
